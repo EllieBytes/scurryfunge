@@ -7,13 +7,12 @@ passes = 4
 [[targets]]
 id = "a"
 message = "test 1"
+priority = 1
 depth = -1
-paths = ["./a", "./b"]
+paths = ["*.bin"]
 
 [[targets]]
 id = "b"
-message = "test 2"
-depth = 5
-priority = 100
-passes = 10
-paths = ["./tests1", "./test(icles)"]
+priority = 2
+depth = -1
+paths = ["./500*"]

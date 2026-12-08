@@ -100,7 +100,7 @@ func main() {
 		if flag.Arg(1) == "" {
 			rcp, err := recipieByName(*configPath, "default")
 			if err != nil {
-				fmt.Printf("ERROR: %s\n", err)
+				slog.Error(err.Error())
 				os.Exit(1)
 			}
 
@@ -108,7 +108,7 @@ func main() {
 		} else {
 			rcp, err := recipieByName(*configPath, flag.Arg(1))
 			if err != nil {
-				fmt.Printf("ERROR: %s\n", err)
+				slog.Error(err.Error())
 				os.Exit(1)
 			}
 
@@ -118,22 +118,25 @@ func main() {
 		if err := recipie.ExecuteDryRun(); err != nil {
 			panic(err)
 		}
+	case "version":
+		printVersion()
+		os.Exit(0)
 	case "":
 		printVersion()
 		flag.Usage()
 		os.Exit(1)
 	default:
-		fmt.Println("INFO: No argument specified, running in `wipe' mode by default.")
+		slog.Info("No argument specified, running in `wipe' mode by default.")
 		var recipe scurryfunge.Recipe
 		rcp, err := recipieByName(*configPath, flag.Arg(0))
 		if err != nil {
-			fmt.Printf("ERROR: %s\n", err)
+			slog.Error(err.Error())
 			os.Exit(1)
 		}
 
 		recipe = rcp
 		if rcp.Dangerous {
-			fmt.Printf("ERROR: Will not execute dangerous recipie `%s' in default mode. please explicitly run in wipe mode\n", rcp.Name)
+			slog.Error(fmt.Sprintf("Will not execute dangerous recipie `%s' in default mode. please explicitly run in wipe mode\n", rcp.Name))
 			os.Exit(1)
 		}
 

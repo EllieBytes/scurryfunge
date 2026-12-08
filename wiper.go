@@ -124,7 +124,7 @@ func Wipe(path string, passes, depth int) error {
 	var g errgroup.Group
 
 	for _, match := range matches {
-		slog.Info(fmt.Sprintf("`%s'. passes: %d max_depth: %d\n", path, passes, depth))
+		slog.Info(fmt.Sprintf("`%s'. passes: %d max_depth: %d\n", match, passes, depth))
 		g.Go(func() error { return WipePath(match, passes, depth) })
 	}
 

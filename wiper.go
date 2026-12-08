@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"time"
 
 	"golang.org/x/sync/errgroup"
 )
@@ -116,6 +117,7 @@ func WipePath(path string, passes, depth int) error {
 func Wipe(path string, passes, depth int) error {
 	matches, err := filepath.Glob(path)
 	slog.Info(fmt.Sprintf("Found %d matches!\n", len(matches)))
+	start := time.Now()
 
 	if err != nil {
 		return err
@@ -125,8 +127,12 @@ func Wipe(path string, passes, depth int) error {
 
 	for _, match := range matches {
 		slog.Info(fmt.Sprintf("`%s'. passes: %d max_depth: %d\n", match, passes, depth))
-		g.Go(func() error { return WipePath(match, passes, depth) })
+		g.Go(func() error { return WipePath(match, passes, depth) }) // NOTE: This may be creating a wasted goroutine which can be a problem for lots of matches.
 	}
 
-	return g.Wait()
+	r := g.Wait()
+
+	slog.Info(fmt.Sprintf("Wiped %d files, took %f seconds.", len(matches), time.Since(start).Seconds()))
+
+	return r
 }

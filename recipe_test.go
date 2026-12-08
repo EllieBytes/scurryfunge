@@ -42,7 +42,7 @@ func TestExecRecipie(t *testing.T) {
 	t.Chdir(tmp)
 
 	const fileCount int = 300
-	const fileSize int = 1024
+	const fileSize int = 16384
 
 	buf := make([]byte, fileSize)
 

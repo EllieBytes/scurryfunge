@@ -1,0 +1,32 @@
+name: C/I Tests.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Golang setup
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: "go.mod"
+
+      - name: Verify format
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+
+      - name: Run golang tests.
+        run: go test -v -race ./...
+
+      - name: Build binary
+        run: make build

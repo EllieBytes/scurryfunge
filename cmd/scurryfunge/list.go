@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"os"
 	"path/filepath"
 
@@ -15,6 +16,7 @@ func recipieByName(in string, name string) (scurryfunge.Recipie, error) {
 	matches, err := filepath.Glob(path)
 
 	if err != nil {
+		slog.Error("Could not glob recipie path, this is likely a fault of the user setting an invalid glob expression as the config path.")
 		return scurryfunge.Recipie{}, err
 	}
 
@@ -22,18 +24,22 @@ func recipieByName(in string, name string) (scurryfunge.Recipie, error) {
 		rcp, err := scurryfunge.LoadRecipie(match)
 
 		if err != nil {
+			slog.Warn(fmt.Sprintf("Failed to load `%s'... it likely isn't a recipie", match))
 			continue
 		}
 
 		if rcp.Name == name {
+			slog.Info("Resolving recipie by internal name")
 			return rcp, nil
 		}
 	}
 
 	if _, err := os.Stat(also); err == nil {
+		slog.Info("Resolving recipie by file name")
 		return scurryfunge.LoadRecipie(also)
 	}
 
+	slog.Info("Resolving recipie by file path")
 	return scurryfunge.LoadRecipie(name)
 }
 

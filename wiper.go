@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"slices"
@@ -114,7 +115,7 @@ func WipePath(path string, passes, depth int) error {
 
 func Wipe(path string, passes, depth int) error {
 	matches, err := filepath.Glob(path)
-	fmt.Printf("Found %d matches!\n", len(matches))
+	slog.Info(fmt.Sprintf("Found %d matches!\n", len(matches)))
 
 	if err != nil {
 		return err
@@ -123,7 +124,6 @@ func Wipe(path string, passes, depth int) error {
 	var g errgroup.Group
 
 	for _, match := range matches {
-		fmt.Println(match)
 		g.Go(func() error { return WipePath(match, passes, depth) })
 	}
 

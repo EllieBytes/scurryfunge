@@ -120,12 +120,12 @@ func (t *Target) ExecuteDryRun(parent *Recipie) {
 			depth = t.Depth
 		}
 
-		fmt.Printf("> %s passes: %d max_depth: %d priority: %d\n", path, passes, depth, t.Priority)
+		slog.Info(fmt.Sprintf("`%s'. passes: %d max_depth: %d priority: %d\n", path, passes, depth, t.Priority))
 	}
 }
 
 func (r *Recipie) Execute() error {
-	fmt.Printf("EXECUTING %s...\n", r.Name)
+	slog.Info(fmt.Sprintf("EXECUTING %s...\n", r.Name))
 	if len(r.Targets) < 1 {
 		slog.Warn(fmt.Sprintf("Skipping recipie %s becasue it has no entries", r.Name))
 		return nil

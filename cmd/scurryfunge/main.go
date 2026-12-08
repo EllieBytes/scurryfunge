@@ -3,7 +3,9 @@ package main
 import (
 	"flag"
 	"fmt"
+	"log/slog"
 	"os"
+	"path/filepath"
 
 	"github.com/EllieBytes/scurryfunge"
 )
@@ -28,6 +30,16 @@ func main() {
 	wipeGroup.BoolVar(dangerAccepted, "v", false, "shorthand for --yes")
 
 	flag.Parse()
+
+	logger := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{
+		Level: slog.LevelWarn,
+	}))
+
+	slog.SetDefault(logger)
+
+	slog.Info(fmt.Sprintf("Starting scurryfunge v%s at", version))
+	abs, _ := filepath.Abs(*configPath)
+	slog.Info(fmt.Sprintf("Current configuration path `%s'", abs))
 
 	switch flag.Arg(0) {
 	case "list":

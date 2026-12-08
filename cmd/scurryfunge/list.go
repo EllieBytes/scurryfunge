@@ -9,7 +9,7 @@ import (
 	"github.com/EllieBytes/scurryfunge"
 )
 
-func recipieByName(in string, name string) (scurryfunge.Recipie, error) {
+func recipieByName(in string, name string) (scurryfunge.Recipe, error) {
 	also := filepath.Join(in, name+".toml")
 
 	path := filepath.Join(in, "*.toml")
@@ -17,11 +17,11 @@ func recipieByName(in string, name string) (scurryfunge.Recipie, error) {
 
 	if err != nil {
 		slog.Error("Could not glob recipie path, this is likely a fault of the user setting an invalid glob expression as the config path.")
-		return scurryfunge.Recipie{}, err
+		return scurryfunge.Recipe{}, err
 	}
 
 	for _, match := range matches {
-		rcp, err := scurryfunge.LoadRecipie(match)
+		rcp, err := scurryfunge.LoadRecipe(match)
 
 		if err != nil {
 			slog.Warn(fmt.Sprintf("Failed to load `%s'... it likely isn't a recipie", match))
@@ -36,11 +36,11 @@ func recipieByName(in string, name string) (scurryfunge.Recipie, error) {
 
 	if _, err := os.Stat(also); err == nil {
 		slog.Info("Resolving recipie by file name")
-		return scurryfunge.LoadRecipie(also)
+		return scurryfunge.LoadRecipe(also)
 	}
 
 	slog.Info("Resolving recipie by file path")
-	return scurryfunge.LoadRecipie(name)
+	return scurryfunge.LoadRecipe(name)
 }
 
 func listRecipies(in string) {
@@ -53,7 +53,7 @@ func listRecipies(in string) {
 	}
 
 	for _, match := range matches {
-		rcp, err := scurryfunge.LoadRecipie(match)
+		rcp, err := scurryfunge.LoadRecipe(match)
 		if err != nil {
 			continue
 		}

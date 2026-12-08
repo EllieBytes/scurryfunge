@@ -1,6 +1,0 @@
-name = "Wipe local directory."
-dangerous = true
-
-[[targets]]
-id = "wipe `test`"
-paths = ["./test/*"]

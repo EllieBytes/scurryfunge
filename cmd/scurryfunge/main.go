@@ -15,10 +15,10 @@ const version = "0.1.0"
 func printVersion() {
 	fmt.Printf("Scurryfunge v%s\n", version)
 
-	fmt.Println("Scurryfunge Copyright (C) 2026 Ellie Johnston\n")
+	fmt.Print("Scurryfunge Copyright (C) 2026 Ellie Johnston\n\n")
 	fmt.Println("This program comes with ABSOLUTELY NO WARRANTY")
 	fmt.Println("This is free software, and you are welcome to redistribute it under certain conditions")
-	fmt.Println("See `https://www.gnu.org/licenses/gpl-3.0.html' for details.\n")
+	fmt.Print("See `https://www.gnu.org/licenses/gpl-3.0.html' for details.\n\n")
 }
 
 func main() {

@@ -1,0 +1,14 @@
+# Example recipie, wipes SSH keys.
+name = "wipe-ssh-keys"
+dangerous = true
+
+[[targets]]
+id = "global-ssh"
+depth = -1           # Continue forever
+paths = ["/etc/ssh"]
+
+[[targets]]
+id = "user-ssh"
+depth = -1
+priority = 1
+paths = ["/home/my-user/.ssh"]

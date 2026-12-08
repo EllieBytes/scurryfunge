@@ -1,0 +1,134 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+	"os"
+
+	"github.com/EllieBytes/scurryfunge"
+)
+
+const version = "0.1.0"
+
+func printVersion() {
+	fmt.Printf("Scurryfunge v%s\n", version)
+
+	fmt.Println("Scurryfunge Copyright (C) 2026 Ellie Johnston\n")
+	fmt.Println("This program comes with ABSOLUTELY NO WARRANTY")
+	fmt.Println("This is free software, and you are welcome to redistribute it under certain conditions")
+	fmt.Println("See `https://www.gnu.org/licenses/gpl-3.0.html' for details.\n")
+}
+
+func main() {
+	configPath := flag.String("config", "/etc/scurryfunge", "Path to the recipies folder.")
+	flag.StringVar(configPath, "C", "/etc/scurryfunge", "shorthand for --config")
+
+	wipeGroup := flag.NewFlagSet("wipe", flag.ExitOnError)
+	dangerAccepted := wipeGroup.Bool("yes", false, "Run any `dangerous` recipies without asking.")
+	wipeGroup.BoolVar(dangerAccepted, "v", false, "shorthand for --yes")
+
+	flag.Parse()
+
+	switch flag.Arg(0) {
+	case "list":
+		if flag.Arg(1) != "" {
+			listRecipies(flag.Arg(1))
+		} else {
+			listRecipies(*configPath)
+		}
+
+		os.Exit(0)
+	case "wipe":
+		wipeGroup.Parse(flag.Args())
+		var recipie scurryfunge.Recipie
+		if flag.Arg(1) == "" {
+			rcp, err := recipieByName(*configPath, "default")
+			if err != nil {
+				fmt.Printf("ERROR: %s\n", err)
+				os.Exit(1)
+			}
+
+			recipie = rcp
+		} else {
+			rcp, err := recipieByName(*configPath, flag.Arg(1))
+			if err != nil {
+				fmt.Printf("ERROR: %s\n", err)
+				os.Exit(1)
+			}
+
+			recipie = rcp
+		}
+
+		if !*dangerAccepted && recipie.Dangerous {
+			yes := ""
+			fmt.Printf("%s is labeled as dangerous, continue anyway [(y)es/(N)o] ", recipie.Name)
+			if n, err := fmt.Scanln(&yes); n > 0 && err == nil {
+				if yes == "y" || yes == "yes" {
+					goto ok
+				}
+
+				os.Exit(0)
+			} else {
+				os.Exit(0)
+			}
+		}
+
+	ok:
+
+		if err := recipie.Execute(); err != nil {
+			panic(err)
+		}
+
+		os.Exit(0)
+	case "help":
+		flag.Usage()
+		os.Exit(0)
+	case "test":
+		var recipie scurryfunge.Recipie
+		if flag.Arg(1) == "" {
+			rcp, err := recipieByName(*configPath, "default")
+			if err != nil {
+				fmt.Printf("ERROR: %s\n", err)
+				os.Exit(1)
+			}
+
+			recipie = rcp
+		} else {
+			rcp, err := recipieByName(*configPath, flag.Arg(1))
+			if err != nil {
+				fmt.Printf("ERROR: %s\n", err)
+				os.Exit(1)
+			}
+
+			recipie = rcp
+		}
+
+		if err := recipie.ExecuteDryRun(); err != nil {
+			panic(err)
+		}
+	case "":
+		printVersion()
+		flag.Usage()
+		os.Exit(1)
+	default:
+		fmt.Println("INFO: No argument specified, running in `wipe' mode by default.")
+		var recipie scurryfunge.Recipie
+		rcp, err := recipieByName(*configPath, flag.Arg(0))
+		if err != nil {
+			fmt.Printf("ERROR: %s\n", err)
+			os.Exit(1)
+		}
+
+		recipie = rcp
+		if rcp.Dangerous {
+			fmt.Printf("ERROR: Will not execute dangerous recipie `%s' in default mode. please explicitly run in wipe mode\n", rcp.Name)
+			os.Exit(1)
+		}
+
+		if err := recipie.Execute(); err != nil {
+			panic(err)
+		}
+
+		os.Exit(0)
+	}
+}

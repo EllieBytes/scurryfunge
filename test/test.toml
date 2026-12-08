@@ -1,0 +1,19 @@
+name = "test"
+description = "A recipie for testing Scurryfunge"
+dangerous = true
+priority = 5
+passes = 4
+
+[[targets]]
+id = "a"
+message = "test 1"
+depth = -1
+paths = ["./a", "./b"]
+
+[[targets]]
+id = "b"
+message = "test 2"
+depth = 5
+priority = 100
+passes = 10
+paths = ["./tests1", "./test(icles)"]

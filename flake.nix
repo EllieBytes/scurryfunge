@@ -28,7 +28,7 @@
             pname = "scurryfunge";
             version = "0.1.0";
             src = ./.;
-            vendorHash = pkgs.lib.fakeHash;
+            vendorHash = "sha256-8x+QnPY5qc/i4Xqhaw7Gqjlt/zjeUCoQ1ayEqU08U9I=";
 
             env = {
               CGO_ENABLED = 0;

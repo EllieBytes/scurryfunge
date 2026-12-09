@@ -11,4 +11,4 @@ paths = ["/etc/ssh"]
 id = "user-ssh"
 depth = -1
 priority = 1
-paths = ["/home/my-user/.ssh"]
+paths = ["/home/*/.ssh"]

@@ -69,22 +69,33 @@ func listRecipies(in string) {
 		os.Exit(0)
 	}
 
+	fmt.Printf("[Recipies in %s]\n", in)
 	for _, match := range matches {
 		rcp, err := scurryfunge.LoadRecipe(match)
 		if err != nil {
 			continue
 		}
 
-		fmt.Printf("|- Recipie \"%s\"\n", rcp.Name)
-		fmt.Printf("|  %s\n", rcp.Description)
+		fmt.Printf("| Recipie \"%s\"\n", rcp.Name)
+
+		if rcp.Description != "" {
+			fmt.Printf("| %s\n", rcp.Description)
+		}
 
 		for _, target := range rcp.Targets {
-			fmt.Printf("> Target \"%s\"\n", target.ID)
-			fmt.Printf("> priority: %d, passes: %d, depth: %d\n", target.Priority, target.Passes, target.Depth)
+			var depth string
+			if target.Depth < 0 {
+				depth = "unlimited"
+			} else {
+				depth = string(target.Depth)
+			}
+
+			fmt.Printf("| | Target \"%s\"\n", target.ID)
+			fmt.Printf("| | - priority: %d, passes: %d, depth: %s\n", target.Priority, target.Passes, depth)
 			for _, path := range target.Paths {
-				fmt.Printf(">- `%s'\n", path)
+				fmt.Printf("| | L `%s'\n", path)
 			}
 		}
-		fmt.Println("-----------------")
+		fmt.Println("|")
 	}
 }

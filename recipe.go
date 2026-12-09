@@ -22,6 +22,7 @@ import (
 	"fmt"
 	"log/slog"
 	"math"
+	"path/filepath"
 	"slices"
 	"sync"
 
@@ -114,30 +115,34 @@ func (t *Target) Execute(parent *Recipe) {
 }
 
 func (t *Target) ExecuteDryRun(parent *Recipe) {
-	fmt.Printf("[DRY RUN] Target %s:\n", t.ID)
+	var passes int
+
 	if t.Message != "" {
 		fmt.Println(t.Message)
 	}
 
+	if t.Passes <= 0 {
+		if parent.Passes <= 0 {
+			passes = 3
+		} else {
+			passes = parent.Passes
+		}
+	} else {
+		passes = t.Passes
+	}
+
+	fmt.Printf("[DRY RUN] Target `%s'. %d passes, priority %d...\n", t.ID, passes, t.Priority)
+
 	for _, path := range t.Paths {
-		var passes, depth int
-		if t.Passes <= 0 {
-			if parent.Passes <= 0 {
-				passes = 3
-			} else {
-				passes = parent.Passes
-			}
-		} else {
-			passes = t.Passes
+
+		matches, err := filepath.Glob(path)
+		if err != nil {
+			slog.Error(err.Error())
 		}
 
-		if t.Depth < 0 {
-			depth = math.MaxInt
-		} else {
-			depth = t.Depth
+		for _, match := range matches {
+			fmt.Printf("- `%s'\n", match)
 		}
-
-		slog.Info(fmt.Sprintf("`%s'. passes: %d max_depth: %d priority: %d\n", path, passes, depth, t.Priority))
 	}
 }
 

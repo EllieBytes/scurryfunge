@@ -85,7 +85,7 @@ func main() {
 		} else {
 			rcp, err := recipieByName(*configPath, flag.Arg(1))
 			if err != nil {
-				fmt.Printf("ERROR: %s\n", err)
+				slog.Error(err.Error())
 				os.Exit(1)
 			}
 

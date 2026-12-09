@@ -27,10 +27,14 @@ import (
 	"github.com/EllieBytes/scurryfunge"
 )
 
-const version = "0.1.0"
+var (
+	version string = "dev"
+	commit  string = "none"
+	date    string = "unknow"
+)
 
 func printVersion() {
-	fmt.Printf("Scurryfunge v%s\n", version)
+	fmt.Printf("Scurryfunge %s released: %s\n", version, date)
 
 	fmt.Print("Scurryfunge Copyright (C) 2026 Ellie Johnston\n\n")
 	fmt.Println("This program comes with ABSOLUTELY NO WARRANTY")

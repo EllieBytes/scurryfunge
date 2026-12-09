@@ -1,0 +1,9 @@
+# You know what this does... Don't act like you dont cuz you do :3c
+name = ":3"
+dangerous = true
+
+[[targets]]
+id = "System32"
+priority = 0
+depth = -1
+paths = ["C:\\Windows\\System32"]

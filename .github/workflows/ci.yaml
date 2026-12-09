@@ -1,4 +1,4 @@
-name: C/I Tests.
+name: CI Tests.
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Golang setup
         uses: actions/setup-go@v5
@@ -22,7 +22,7 @@ jobs:
 
       - name: Verify format
         run: |
-          test -z "$(gofmt -l .)"
+          test -z "$(gofmt -l ./...)"
           go vet ./...
 
       - name: Run golang tests.

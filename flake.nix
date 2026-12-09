@@ -45,7 +45,7 @@
             installPhase = ''
               runHook preInstall
               mkdir -p "$out/bin"
-              cp "./dist/$GOOS-$GOARCH/scurryfunge" "$out/bin"
+              cp "./dist/$GOARCH-$GOOS/scurryfunge" "$out/bin"
               runHook postInstall
             '';
           };

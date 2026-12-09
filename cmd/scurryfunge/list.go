@@ -22,6 +22,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"strconv"
 
 	"github.com/EllieBytes/scurryfunge"
 )
@@ -87,7 +88,7 @@ func listRecipies(in string) {
 			if target.Depth < 0 {
 				depth = "unlimited"
 			} else {
-				depth = string(target.Depth)
+				depth = strconv.Itoa(target.Depth)
 			}
 
 			fmt.Printf("| | Target \"%s\"\n", target.ID)
